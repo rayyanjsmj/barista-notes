@@ -3,69 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barista Notes</title>
+    <title>Barista Notes - Espresso Shot Tracking</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>☕ Barista Notes</h1>
-            <p class="subtitle">Keep track of your coffee recipes and notes</p>
-        </header>
-
-        <main>
-            <div class="input-section">
-                <form id="noteForm">
-                    <div class="form-group">
-                        <label for="coffeeName">Coffee Name:</label>
-                        <input type="text" id="coffeeName" placeholder="e.g., Espresso, Cappuccino" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="coffeeType">Type:</label>
-                        <select id="coffeeType" required>
-                            <option value="">Select a type</option>
-                            <option value="Espresso">Espresso</option>
-                            <option value="Americano">Americano</option>
-                            <option value="Cappuccino">Cappuccino</option>
-                            <option value="Latte">Latte</option>
-                            <option value="Macchiato">Macchiato</option>
-                            <option value="Mocha">Mocha</option>
-                            <option value="Flat White">Flat White</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="recipe">Recipe/Notes:</label>
-                        <textarea id="recipe" placeholder="Write your recipe or notes here..." rows="5"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="rating">Rating:</label>
-                        <select id="rating">
-                            <option value="">No rating</option>
-                            <option value="1">⭐</option>
-                            <option value="2">⭐⭐</option>
-                            <option value="3">⭐⭐⭐</option>
-                            <option value="4">⭐⭐⭐⭐</option>
-                            <option value="5">⭐⭐⭐⭐⭐</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn-add">Add Note</button>
-                </form>
+    <div class="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>☕ Barista Notes</h1>
             </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" data-page="shots" class="nav-link">Shot Log</a></li>
+                <li><a href="#" data-page="beans" class="nav-link">Beans</a></li>
+                <li><a href="#" data-page="equipment" class="nav-link">Equipment</a></li>
+                <li><a href="#" data-page="profiles" class="nav-link">Profiles</a></li>
+                <li><a href="#" data-page="settings" class="nav-link">Settings</a></li>
+            </ul>
+        </nav>
 
-            <div class="notes-section">
-                <h2>Your Notes</h2>
-                <div id="notesList" class="notes-list">
-                    <p class="empty-message">No notes yet. Add one to get started!</p>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <div class="page-header">
+                    <h2>Dashboard</h2>
+                    <button class="btn btn-primary" id="logShotBtn">Log New Shot</button>
                 </div>
-            </div>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total Shots</h3>
+                        <p class="stat-value" id="totalShots">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Rating</h3>
+                        <p class="stat-value" id="avgRating">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Beans</h3>
+                        <p class="stat-value" id="totalBeans">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Equipment Count</h3>
+                        <p class="stat-value" id="equipmentCount">0</p>
+                    </div>
+                </div>
+                <div class="recent-shots">
+                    <h3>Recent Shots</h3>
+                    <div id="recentShotsList"></div>
+                </div>
+            </section>
+
+            <!-- Shot Log Page -->
+            <section id="shots" class="page">
+                <div class="page-header">
+                    <h2>Shot Log</h2>
+                    <input type="text" id="shotFilter" placeholder="Filter shots..." class="search-input">
+                </div>
+                <div id="shotsList" class="shots-list"></div>
+            </section>
+
+            <!-- Beans Page -->
+            <section id="beans" class="page">
+                <div class="page-header">
+                    <h2>Coffee Beans</h2>
+                    <button class="btn btn-primary" id="addBeanBtn">Add Bean</button>
+                </div>
+                <div id="beansList" class="beans-list"></div>
+            </section>
+
+            <!-- Equipment Page -->
+            <section id="equipment" class="page">
+                <div class="page-header">
+                    <h2>Equipment</h2>
+                    <button class="btn btn-primary" id="addEquipmentBtn">Add Equipment</button>
+                </div>
+                <div id="equipmentList" class="equipment-list"></div>
+            </section>
+
+            <!-- Profiles Page -->
+            <section id="profiles" class="page">
+                <div class="page-header">
+                    <h2>User Profiles</h2>
+                    <button class="btn btn-primary" id="addProfileBtn">Add Profile</button>
+                </div>
+                <div id="profilesList" class="profiles-list"></div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings" class="page">
+                <div class="page-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="darkMode">
+                            Dark Mode
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <button class="btn btn-danger" id="exportBtn">Export Data</button>
+                        <button class="btn btn-danger" id="importBtn">Import Data</button>
+                        <button class="btn btn-danger" id="clearBtn">Clear All Data</button>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Modal for Shot Logging -->
+    <div id="shotModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Log Espresso Shot</h3>
+                <button class="modal-close" id="closeShotModal">&times;</button>
+            </div>
+            <form id="shotForm" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="shotBean">Bean *</label>
+                        <select id="shotBean" required>
+                            <option value="">Select a bean</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="shotMachine">Machine *</label>
+                        <select id="shotMachine" required>
+                            <option value="">Select a machine</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Shot Parameters</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doseIn">Dose In (g) *</label>
+                            <input type="number" id="doseIn" step="0.1" min="5" max="30" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="grindSetting">Grind Setting *</label>
+                            <input type="text" id="grindSetting" placeholder="e.g., 2.5" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expectedTime">Expected Time (s) *</label>
+                            <input type="number" id="expectedTime" step="0.1" min="10" max="60" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expectedOutput">Expected Output (g) *</label>
+                            <input type="number" id="expectedOutput" step="0.1" min="10" max="80" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Actual Results</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="actualTime">Actual Time (s)</label>
+                            <input type="number" id="actualTime" step="0.1" min="5" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="actualOutput">Actual Output (g)</label>
+                            <input type="number" id="actualOutput" step="0.1" min="5" max="150">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Rating & Notes</h4>
+                    <div class="form-group">
+                        <label for="shotRating">Rating</label>
+                        <div class="rating-selector">
+                            <input type="radio" name="rating" value="" id="ratingNone" checked>
+                            <label for="ratingNone">None</label>
+                            <input type="radio" name="rating" value="1" id="rating1">
+                            <label for="rating1">⭐</label>
+                            <input type="radio" name="rating" value="2" id="rating2">
+                            <label for="rating2">⭐⭐</label>
+                            <input type="radio" name="rating" value="3" id="rating3">
+                            <label for="rating3">⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="4" id="rating4">
+                            <label for="rating4">⭐⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="5" id="rating5">
+                            <label for="rating5">⭐⭐⭐⭐⭐</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="drinkType">Drink Type</label>
+                        <input type="text" id="drinkType" placeholder="e.g., Espresso, Americano">
+                    </div>
+                    <div class="form-group">
+                        <label for="tastingNotes">Tasting Notes</label>
+                        <textarea id="tastingNotes" rows="4" placeholder="Describe the flavor, aroma, body..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelShotBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Shot</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Bean Management -->
+    <div id="beanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add/Edit Bean</h3>
+                <button class="modal-close" id="closeBeanModal">&times;</button>
+            </div>
+            <form id="beanForm" class="modal-body">
+                <div class="form-group">
+                    <label for="beanName">Bean Name *</label>
+                    <input type="text" id="beanName" required>
+                </div>
+                <div class="form-group">
+                    <label for="beanRoaster">Roaster</label>
+                    <input type="text" id="beanRoaster" placeholder="e.g., Intelligentsia Coffee">
+                </div>
+                <div class="form-group">
+                    <label for="beanOrigin">Origin</label>
+                    <input type="text" id="beanOrigin" placeholder="e.g., Ethiopia, Yirgacheffe">
+                </div>
+                <div class="form-group">
+                    <label for="roastDate">Roast Date</label>
+                    <input type="date" id="roastDate">
+                </div>
+                <div class="form-group">
+                    <label for="beanNotes">Notes</label>
+                    <textarea id="beanNotes" rows="3" placeholder="Flavor profile, characteristics..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBeanBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Bean</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Equipment -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add/Edit Equipment</h3>
+                <button class="modal-close" id="closeEquipmentModal">&times;</button>
+            </div>
+            <form id="equipmentForm" class="modal-body">
+                <div class="form-group">
+                    <label for="equipmentName">Equipment Name *</label>
+                    <input type="text" id="equipmentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentType">Type *</label>
+                    <select id="equipmentType" required>
+                        <option value="">Select type</option>
+                        <option value="Machine">Machine</option>
+                        <option value="Grinder">Grinder</option>
+                        <option value="Accessory">Accessory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentNotes">Notes</label>
+                    <textarea id="equipmentNotes" rows="3" placeholder="Model, settings, maintenance notes..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelEquipmentBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Equipment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Profiles -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add/Edit Profile</h3>
+                <button class="modal-close" id="closeProfileModal">&times;</button>
+            </div>
+            <form id="profileForm" class="modal-body">
+                <div class="form-group">
+                    <label for="profileName">Profile Name *</label>
+                    <input type="text" id="profileName" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="profileRole">Role</label>
+                    <input type="text" id="profileRole" placeholder="e.g., Home Barista, Professional">
+                </div>
+                <div class="form-group">
+                    <label for="profileAvatar">Avatar (Color)</label>
+                    <input type="color" id="profileAvatar" value="#8B4513">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelProfileBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
 </body>
 </html>
